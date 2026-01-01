@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Chat | Stress Sharing Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">
+                    <i class="fa-solid fa-house"></i> Home</a>
+                </li>
+
+                <li>
+                    <a href="index.html#about">
+                        <i class="fa-solid fa-circle-info"></i> About Us
+                    </a>
+                </li>
+
+                <li><a href="chat.html" class="active">
+                    <i class="fa-solid fa-comments"></i> Chat</a>
+                </li>
+
+                <li><a href="share.html">
+                    <i class="fa-solid fa-pen"></i> Share</a>
+                </li>
+
+                <li><a href="stories.html">
+                    <i class="fa-solid fa-newspaper"></i> Stories</a>
+                </li>
+
+                <li><a href="resources.html">
+                    <i class="fa-solid fa-handshake-angle"></i> Resources</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Menu Toggle -->
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Chat Page Hero Section -->
+    <div class="chat-hero">
+        <div class="chat-hero-content">
+            <h1>Anonymous Support Chat</h1>
+            <p>Connect with others who understand. Share without fear, listen without judgment.</p>
+            <div class="chat-hero-stats">
+                <div class="stat">
+                    <i class="fas fa-user-shield"></i>
+                    <span>100% Anonymous</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-clock"></i>
+                    <span>Available 24/7</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-heart"></i>
+                    <span>Peer Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Container -->
+    <section class="chat-section">
+        <div class="container">
+            <div class="chat-container">
+                <!-- Chat Sidebar -->
+                <div class="chat-sidebar">
+                    <div class="sidebar-header">
+                        <h3><i class="fas fa-users"></i> Online Supporters</h3>
+                        <span class="online-count">12 online</span>
+                    </div>
+                    
+                    <div class="chat-rooms">
+                        <h4>Chat Rooms</h4>
+                        <div class="room-list">
+                            <div class="room active" data-room="general">
+                                <i class="fas fa-hands-helping"></i>
+                                <span>General Support</span>
+                                <span class="room-count">8</span>
+                            </div>
+                            <div class="room" data-room="academics">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Academic Stress</span>
+                                <span class="room-count">5</span>
+                            </div>
+                            <div class="room" data-room="career">
+                                <i class="fas fa-briefcase"></i>
+                                <span>Career & Future</span>
+                                <span class="room-count">3</span>
+                            </div>
+                            <div class="room" data-room="relationships">
+                                <i class="fas fa-heart"></i>
+                                <span>Relationships</span>
+                                <span class="room-count">4</span>
+                            </div>
+                            <div class="room" data-room="venting">
+                                <i class="fas fa-wind"></i>
+                                <span>Just Venting</span>
+                                <span class="room-count">6</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-guidelines">
+                        <h4><i class="fas fa-shield-alt"></i> Chat Guidelines</h4>
+                        <ul>
+                            <li>Respect everyone's anonymity</li>
+                            <li>No personal information</li>
+                            <li>Be kind and supportive</li>
+                            <li>No harassment or bullying</li>
+                            <li>Report inappropriate behavior</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Chat Area -->
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div class="room-info">
+                            <h2><i class="fas fa-hands-helping"></i> General Support</h2>
+                            <p>Share your thoughts, get support from peers</p>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn-icon" id="clearChat" title="Clear Chat">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="btn-icon" id="toggleTheme" title="Toggle Theme">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Messages Container -->
+                    <div class="messages-container" id="messagesContainer">
+                        <!-- Messages will be added here by JavaScript -->
+                        <div class="message system">
+                            <div class="message-content">
+                                <p>Welcome to the anonymous chat! This is a safe space to share and support each other. Remember: no personal information, be respectful, and maintain anonymity.</p>
+                            </div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                        
+                        <div class="message received">
+                            <div class="message-sender">Anonymous #A23</div>
+                            <div class="message-content">
+                                <p>Feeling overwhelmed with final exams. Anyone else stressed about studying?</p>
+                            </div>
+                            <div class="message-time">2 min ago</div>
+                        </div>
+                        
+                        <div class="message sent">
+                            <div class="message-sender">You</div>
+                            <div class="message-content">
+                                <p>I totally get that. Try breaking your study sessions into 25-minute chunks with 5-minute breaks. It helps!</p>
+                            </div>
+                            <div class="message-time">1 min ago</div>
+                        </div>
+                        
+                        <div class="message received">
+                            <div class="message-sender">Anonymous #B47</div>
+                            <div class="message-content">
+                                <p>Thanks for the tip! Feeling less alone already.</p>
+                            </div>
+                            <div class="message-time">30 sec ago</div>
+                        </div>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="message-input-area">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Type your message here... (Remember to keep it anonymous)"
+                                maxlength="500"></textarea>
+                            <div class="input-controls">
+                                <span class="char-count" id="charCount">0/500</span>
+                                <button class="send-btn" id="sendMessage">
+                                    <i class="fas fa-paper-plane"></i> Send
+                                </button>
+                            </div>
+                        </div>
+                        <div class="input-hints">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Your messages are anonymous. No one can see your identity.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Features -->
+    <section class="chat-features">
+        <div class="container">
+            <h2>Why Our Chat is Different</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>True Anonymity</h3>
+                    <p>No usernames, no profiles, no tracking. You're completely anonymous.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe Space</h3>
+                    <p>Moderated environment with zero tolerance for bullying or harassment.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Peer Support</h3>
+                    <p>Connect with others who genuinely understand what you're going through.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Availability</h3>
+                    <p>Whenever you need to talk, someone is here to listen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-card">
+                <div class="emergency-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="emergency-content">
+                    <h3>Need Immediate Help?</h3>
+                    <p>If you're in crisis or having thoughts of self-harm, please reach out to professional help immediately.</p>
+                    <div class="emergency-links">
+                        <a href="tel:911" class="emergency-btn">
+                            <i class="fas fa-phone"></i> Call 911
+                        </a>
+                        <a href="resources.html" class="emergency-btn secondary">
+                            <i class="fas fa-hands-helping"></i> Crisis Resources
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Anonymous Stress Sharing Platform | You are not alone</p>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="support.html">Crisis Support</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <script src="chat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

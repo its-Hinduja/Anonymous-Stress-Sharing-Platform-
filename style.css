@@ -1,0 +1,263 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+    margin: 0;
+    padding: 0;
+    background: white; /* Dark bluish gradient */
+  font-family: 'Arial', sans-serif;
+    
+}
+html {
+    scroll-behavior: smooth;
+}
+
+  /* Fixed Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 18, 0.88);
+      backdrop-filter: blur(10px);
+      
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    
+
+   
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+    }
+
+    .nav-links a {
+    
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: white;
+    }
+
+    
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Hero / Header Section */
+    .text {
+        height: 100vh;
+        min-height: 700px;
+        background-image: url('man image2.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        /* MOVE TEXT TO RIGHT */
+        align-items: flex-end;
+        text-align: right;
+        padding-right: 50px;   /* space from right edge */
+        color: white;
+      }
+
+
+    .text::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .text-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0px 20px;
+      padding-top: 190px;
+  
+    }
+
+    .text h1 {
+    font-size: 51px;
+    font-family: "Tagesschrift", system-ui;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #ffffff, #d1d1ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+
+    .text p {
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      color: #d1d1ff;
+    }
+
+.about {
+  padding: 80px 40px;
+  max-width: 1400px;     
+  margin: auto;        
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.8;
+  color: #333;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; 
+  align-items: center;
+  gap: 60px;
+}
+
+.about h2 {
+    font-size: 2.2rem;
+    color: #06d0efcf;
+    font-family: "Tagesschrift", system-ui;
+    font-weight: 500;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.about p {
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+    text-align: justify; /* neat paragraph alignment */
+}
+
+.about p:last-child {
+    margin-bottom: 0;
+}
+
+.about-image {
+    flex: 1; /* image takes remaining space */
+    min-width: 300px;
+    
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 320px; /* optional limit */
+    border-radius: 12px;
+    object-fit: cover;
+
+}
+
+
+/* Header Styles */
+.header {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Navigation Styles */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white; /* Default white color */
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover effect - changes background AND text color */
+.nav-links a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+
+
+.nav-links a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* underline */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    background-color: #83cdff;
+    transition: all 0.35s ease;
+    transform: translateX(-50%);
+}
+
+/* hover + active underline */
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 70%;
+}
+
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    transition: color 0.3s ease;
+}
+
+.menu-toggle:hover {
+    color: #06c4e1;
+}

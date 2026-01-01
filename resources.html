@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Resources | Stress Sharing Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="resources.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">
+                    <i class="fa-solid fa-house"></i> Home</a>
+                </li>
+
+                <li>
+                    <a href="index.html#about">
+                        <i class="fa-solid fa-circle-info"></i> About Us
+                    </a>
+                </li>
+
+                <li><a href="chat.html">
+                    <i class="fa-solid fa-comments"></i> Chat</a>
+                </li>
+
+                <li><a href="share.html">
+                    <i class="fa-solid fa-pen"></i> Share</a>
+                </li>
+
+                <li><a href="stories.html">
+                    <i class="fa-solid fa-newspaper"></i> Stories</a>
+                </li>
+
+                <li><a href="resources.html" class="active">
+                    <i class="fa-solid fa-handshake-angle"></i> Resources</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Menu Toggle -->
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Resources Hero Section -->
+    <div class="resources-hero">
+        <div class="resources-hero-content">
+            <h1>Mental Health Resources</h1>
+            <p>Tools, guides, and support for your emotional well-being journey.</p>
+            <div class="emergency-alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="alert-content">
+                    <strong>In Crisis?</strong>
+                    <p>If you're having thoughts of self-harm or need immediate help, please contact emergency services.</p>
+                    <a href="#crisis-section" class="emergency-jump-btn">
+                        <i class="fas fa-arrow-down"></i> Jump to Crisis Resources
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Help Cards -->
+    <section class="quick-help">
+        <div class="container">
+            <h2><i class="fas fa-first-aid"></i> Quick Help</h2>
+            <p class="section-subtitle">Immediate tools and techniques for when you're feeling overwhelmed</p>
+            
+            <div class="quick-cards-grid">
+                <!-- Breathing Exercise -->
+                <div class="quick-card" id="breathingCard">
+                    <div class="quick-card-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Breathing Exercise</h3>
+                    <p>4-7-8 breathing technique for instant calm</p>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-play-circle"></i> Start Exercise
+                    </button>
+                </div>
+                
+                <!-- Grounding Technique -->
+                <div class="quick-card" id="groundingCard">
+                    <div class="quick-card-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>5-4-3-2-1 Grounding</h3>
+                    <p>Mindfulness exercise for anxiety relief</p>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-play-circle"></i> Start Exercise
+                    </button>
+                </div>
+                
+                <!-- Crisis Hotlines -->
+                <div class="quick-card emergency-card">
+                    <div class="quick-card-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Crisis Hotlines</h3>
+                    <p>Immediate support available 24/7</p>
+                    <button class="quick-action-btn emergency-btn" id="showHotlinesBtn">
+                        <i class="fas fa-phone"></i> View Hotlines
+                    </button>
+                </div>
+                
+                <!-- Self-Care Ideas -->
+                <div class="quick-card">
+                    <div class="quick-card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Self-Care Ideas</h3>
+                    <p>Simple activities for emotional care</p>
+                    <button class="quick-action-btn" id="selfCareBtn">
+                        <i class="fas fa-lightbulb"></i> Get Ideas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breathing Exercise Modal -->
+    <div class="exercise-modal" id="breathingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-wind"></i> 4-7-8 Breathing Exercise</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="exercise-visual">
+                    <div class="breathing-circle" id="breathingCircle">
+                        <div class="circle-text">Breathe In</div>
+                        <div class="countdown" id="countdown">4</div>
+                    </div>
+                    <div class="exercise-steps">
+                        <div class="step active" data-step="1">
+                            <i class="fas fa-inhale"></i>
+                            <span>Breathe in through nose for 4 seconds</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <i class="fas fa-pause"></i>
+                            <span>Hold breath for 7 seconds</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <i class="fas fa-exhale"></i>
+                            <span>Exhale through mouth for 8 seconds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="exercise-controls">
+                    <button class="control-btn" id="startBreathingBtn">
+                        <i class="fas fa-play"></i> Start Exercise
+                    </button>
+                    <button class="control-btn secondary" id="pauseBreathingBtn" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="control-btn secondary" id="resetBreathingBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div class="exercise-info">
+                    <p><strong>Tip:</strong> Repeat this cycle 4 times for maximum effect. Find a quiet place and sit comfortably.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grounding Exercise Modal -->
+    <div class="exercise-modal" id="groundingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-mountain"></i> 5-4-3-2-1 Grounding Technique</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="grounding-exercise">
+                    <div class="grounding-step active" id="groundingStep1">
+                        <h4>Step 1: Look Around</h4>
+                        <p>Name <strong>5 things</strong> you can see around you</p>
+                        <div class="items-input">
+                            <input type="text" placeholder="Thing 1" maxlength="30">
+                            <input type="text" placeholder="Thing 2" maxlength="30">
+                            <input type="text" placeholder="Thing 3" maxlength="30">
+                            <input type="text" placeholder="Thing 4" maxlength="30">
+                            <input type="text" placeholder="Thing 5" maxlength="30">
+                        </div>
+                    </div>
+                    
+                    <div class="grounding-step" id="groundingStep2">
+                        <h4>Step 2: Feel Your Body</h4>
+                        <p>Notice <strong>4 things</strong> you can feel/touch</p>
+                        <div class="items-input">
+                            <input type="text" placeholder="Sensation 1" maxlength="30">
+                            <input type="text" placeholder="Sensation 2" maxlength="30">
+                            <input type="text" placeholder="Sensation 3" maxlength="30">
+                            <input type="text" placeholder="Sensation 4" maxlength="30">
+                        </div>
+                    </div>
+                    
+                    <div class="grounding-step" id="groundingStep3">
+                        <h4>Step 3: Listen Carefully</h4>
+                        <p>Identify <strong>3 things</strong> you can hear</p>
+                        <div class="items-input">
+                            <input type="text" placeholder="Sound 1" maxlength="30">
+                            <input type="text" placeholder="Sound 2" maxlength="30">
+                            <input type="text" placeholder="Sound 3" maxlength="30">
+                        </div>
+                    </div>
+                    
+                    <div class="grounding-step" id="groundingStep4">
+                        <h4>Step 4: Notice Scents</h4>
+                        <p>Name <strong>2 things</strong> you can smell</p>
+                        <div class="items-input">
+                            <input type="text" placeholder="Smell 1" maxlength="30">
+                            <input type="text" placeholder="Smell 2" maxlength="30">
+                        </div>
+                    </div>
+                    
+                    <div class="grounding-step" id="groundingStep5">
+                        <h4>Step 5: Taste Awareness</h4>
+                        <p>Notice <strong>1 thing</strong> you can taste</p>
+                        <div class="items-input">
+                            <input type="text" placeholder="Taste" maxlength="30">
+                        </div>
+                    </div>
+                    
+                    <div class="grounding-completion" id="groundingCompletion">
+                        <div class="completion-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>Exercise Complete!</h4>
+                        <p>You've successfully grounded yourself. Notice how you feel now.</p>
+                    </div>
+                </div>
+                
+                <div class="exercise-controls">
+                    <button class="control-btn" id="prevGroundingBtn" disabled>
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="control-btn" id="nextGroundingBtn">
+                        <i class="fas fa-arrow-right"></i> Next Step
+                    </button>
+                    <button class="control-btn secondary" id="resetGroundingBtn">
+                        <i class="fas fa-redo"></i> Start Over
+                    </button>
+                </div>
+                
+                <div class="exercise-info">
+                    <p><strong>How it helps:</strong> This technique brings your focus to the present moment, reducing anxiety and panic symptoms.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotlines Modal -->
+    <div class="hotlines-modal" id="hotlinesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-phone-alt"></i> Crisis Support Hotlines</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="hotline-list">
+                    <div class="hotline-card emergency">
+                        <div class="hotline-header">
+                            <i class="fas fa-ambulance"></i>
+                            <h4>Emergency Services</h4>
+                        </div>
+                        <div class="hotline-number">
+                            <span class="number">911</span>
+                            <button class="call-btn" data-number="911">
+                                <i class="fas fa-phone"></i> Call Now
+                            </button>
+                        </div>
+                        <p class="hotline-desc">For immediate danger or medical emergencies</p>
+                    </div>
+                    
+                    <div class="hotline-card">
+                        <div class="hotline-header">
+                            <i class="fas fa-life-ring"></i>
+                            <h4>National Suicide Prevention Lifeline</h4>
+                        </div>
+                        <div class="hotline-number">
+                            <span class="number">988</span>
+                            <button class="call-btn" data-number="988">
+                                <i class="fas fa-phone"></i> Call Now
+                            </button>
+                        </div>
+                        <p class="hotline-desc">24/7 free and confidential support</p>
+                    </div>
+                    
+                    <div class="hotline-card">
+                        <div class="hotline-header">
+                            <i class="fas fa-hands-helping"></i>
+                            <h4>Crisis Text Line</h4>
+                        </div>
+                        <div class="hotline-number">
+                            <span class="number">Text HOME to 741741</span>
+                            <button class="text-btn">
+                                <i class="fas fa-sms"></i> Text Now
+                            </button>
+                        </div>
+                        <p class="hotline-desc">Free 24/7 crisis counseling via text</p>
+                    </div>
+                    
+                    <div class="hotline-card">
+                        <div class="hotline-header">
+                            <i class="fas fa-user-md"></i>
+                            <h4>Trevor Project (LGBTQ+)</h4>
+                        </div>
+                        <div class="hotline-number">
+                            <span class="number">1-866-488-7386</span>
+                            <button class="call-btn" data-number="18664887386">
+                                <i class="fas fa-phone"></i> Call Now
+                            </button>
+                        </div>
+                        <p class="hotline-desc">Crisis intervention for LGBTQ+ youth</p>
+                    </div>
+                    
+                    <div class="hotline-card">
+                        <div class="hotline-header">
+                            <i class="fas fa-hands"></i>
+                            <h4>Veterans Crisis Line</h4>
+                        </div>
+                        <div class="hotline-number">
+                            <span class="number">1-800-273-8255</span>
+                            <button class="call-btn" data-number="18002738255">
+                                <i class="fas fa-phone"></i> Call Now
+                            </button>
+                        </div>
+                        <p class="hotline-desc">Press 1 for veterans service</p>
+                    </div>
+                </div>
+                
+                <div class="hotline-info">
+                    <p><i class="fas fa-info-circle"></i> All services are confidential and free. You're not alone.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Self-Care Modal -->
+    <div class="selfcare-modal" id="selfcareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-heart"></i> Self-Care Ideas Generator</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="selfcare-categories">
+                    <button class="category-btn active" data-category="quick">
+                        <i class="fas fa-bolt"></i> Quick (5 min)
+                    </button>
+                    <button class="category-btn" data-category="physical">
+                        <i class="fas fa-running"></i> Physical
+                    </button>
+                    <button class="category-btn" data-category="mental">
+                        <i class="fas fa-brain"></i> Mental
+                    </button>
+                    <button class="category-btn" data-category="emotional">
+                        <i class="fas fa-smile"></i> Emotional
+                    </button>
+                    <button class="category-btn" data-category="social">
+                        <i class="fas fa-users"></i> Social
+                    </button>
+                </div>
+                
+                <div class="selfcare-generator">
+                    <div class="generator-display">
+                        <div class="idea-icon" id="ideaIcon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4 id="ideaTitle">Click to Generate an Idea</h4>
+                        <p id="ideaDescription">Get a personalized self-care suggestion based on your needs</p>
+                        <div class="idea-details" id="ideaDetails"></div>
+                    </div>
+                    
+                    <div class="generator-controls">
+                        <button class="generate-btn" id="generateIdeaBtn">
+                            <i class="fas fa-random"></i> Generate New Idea
+                        </button>
+                        <button class="save-btn" id="saveIdeaBtn">
+                            <i class="fas fa-bookmark"></i> Save Idea
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="saved-ideas" id="savedIdeasContainer">
+                    <h5><i class="fas fa-bookmark"></i> Saved Ideas</h5>
+                    <div class="saved-list" id="savedIdeasList">
+                        <p class="empty-message">No saved ideas yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Categories -->
+    <section class="resource-categories">
+        <div class="container">
+            <h2><i class="fas fa-th-large"></i> Resource Categories</h2>
+            <p class="section-subtitle">Explore resources organized by topic</p>
+            
+            <div class="categories-grid">
+                <a href="#anxiety-resources" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Anxiety & Stress</h3>
+                    <p>Coping strategies and relaxation techniques</p>
+                </a>
+                
+                <a href="#depression-resources" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Depression</h3>
+                    <p>Support resources and recovery tools</p>
+                </a>
+                
+                <a href="#academic-resources" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic Stress</h3>
+                    <p>Study tips and pressure management</p>
+                </a>
+                
+                <a href="#relationships-resources" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Relationships</h3>
+                    <p>Communication and boundary setting</p>
+                </a>
+                
+                <a href="#sleep-resources" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Sleep & Rest</h3>
+                    <p>Improve sleep quality and relaxation</p>
+                </a>
+                
+                <a href="#mindfulness-resources" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Mindfulness</h3>
+                    <p>Meditation and present moment awareness</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anxiety Resources -->
+    <section class="resource-section" id="anxiety-resources">
+        <div class="container">
+            <div class="resource-header">
+                <h2><i class="fas fa-brain"></i> Anxiety & Stress Management</h2>
+                <p>Tools and techniques to manage anxiety and reduce stress</p>
+            </div>
+            
+            <div class="resource-content">
+                <div class="resource-card">
+                    <h3><i class="fas fa-book"></i> Understanding Anxiety</h3>
+                    <p>Anxiety is a normal response to stress. Learn about different types of anxiety and when to seek help.</p>
+                    <ul class="resource-list">
+                        <li><i class="fas fa-check"></i> Physical symptoms of anxiety</li>
+                        <li><i class="fas fa-check"></i> Difference between anxiety and stress</li>
+                        <li><i class="fas fa-check"></i> When anxiety becomes a disorder</li>
+                    </ul>
+                </div>
+                
+                <div class="resource-card">
+                    <h3><i class="fas fa-tools"></i> Coping Strategies</h3>
+                    <p>Practical techniques to manage anxiety in the moment.</p>
+                    <div class="strategy-grid">
+                        <div class="strategy">
+                            <h4>Deep Breathing</h4>
+                            <p>4-7-8 technique to calm nervous system</p>
+                        </div>
+                        <div class="strategy">
+                            <h4>Progressive Muscle Relaxation</h4>
+                            <p>Tense and relax muscle groups systematically</p>
+                        </div>
+                        <div class="strategy">
+                            <h4>Thought Challenging</h4>
+                            <p>Identify and challenge anxious thoughts</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <h3><i class="fas fa-mobile-alt"></i> Helpful Apps</h3>
+                    <div class="app-list">
+                        <div class="app-item">
+                            <i class="fas fa-headphones"></i>
+                            <div>
+                                <h4>Calm</h4>
+                                <p>Meditation and sleep stories</p>
+                            </div>
+                        </div>
+                        <div class="app-item">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <h4>Headspace</h4>
+                                <p>Mindfulness and meditation</p>
+                            </div>
+                        </div>
+                        <div class="app-item">
+                            <i class="fas fa-journal-whills"></i>
+                            <div>
+                                <h4>Daylio</h4>
+                                <p>Mood tracking and journaling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Section -->
+    <section class="crisis-section" id="crisis-section">
+        <div class="container">
+            <div class="crisis-header">
+                <h2><i class="fas fa-exclamation-circle"></i> Immediate Crisis Support</h2>
+                <p>If you're in crisis or having thoughts of self-harm, please reach out immediately</p>
+            </div>
+            
+            <div class="crisis-content">
+                <div class="crisis-card emergency">
+                    <div class="crisis-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="crisis-text">
+                        <h3>Emergency Services</h3>
+                        <p>Call 911 if you or someone else is in immediate danger</p>
+                        <button class="crisis-btn" onclick="window.location.href='tel:911'">
+                            <i class="fas fa-phone"></i> Call 911 Now
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="crisis-card">
+                    <div class="crisis-icon">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    <div class="crisis-text">
+                        <h3>988 Suicide & Crisis Lifeline</h3>
+                        <p>Free 24/7 support for anyone in suicidal crisis or emotional distress</p>
+                        <button class="crisis-btn" onclick="window.location.href='tel:988'">
+                            <i class="fas fa-phone"></i> Call 988
+                        </button>
+                        <button class="crisis-btn secondary" onclick="window.location.href='https://988lifeline.org/chat/'">
+                            <i class="fas fa-comment"></i> Online Chat
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="crisis-card">
+                    <div class="crisis-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="crisis-text">
+                        <h3>Crisis Text Line</h3>
+                        <p>Text HOME to 741741 for free 24/7 crisis counseling</p>
+                        <button class="crisis-btn">
+                            <i class="fas fa-sms"></i> Text HOME to 741741
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="crisis-info">
+                <h4><i class="fas fa-info-circle"></i> What to do in a crisis:</h4>
+                <ol class="crisis-steps">
+                    <li><strong>Reach out</strong> - Don't stay alone with your thoughts</li>
+                    <li><strong>Be honest</strong> - Tell someone how you're really feeling</li>
+                    <li><strong>Remove means</strong> - If having thoughts of self-harm, distance yourself from harmful objects</li>
+                    <li><strong>Go to a safe place</strong> - Hospital ER or a trusted person's home</li>
+                    <li><strong>Follow up</strong> - Seek ongoing support after the crisis</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Help Guide -->
+    <section class="professional-help">
+        <div class="container">
+            <h2><i class="fas fa-user-md"></i> Seeking Professional Help</h2>
+            <p class="section-subtitle">How to find and work with mental health professionals</p>
+            
+            <div class="help-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Recognize Need for Help</h3>
+                    <p>It's okay to ask for help. Signs include persistent sadness, anxiety affecting daily life, or thoughts of self-harm.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Find a Provider</h3>
+                    <p>Use psychologytoday.com, ask your doctor, or check with your school/college counseling center.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Prepare for First Visit</h3>
+                    <p>Write down symptoms, questions, and goals. Be honest about what you're experiencing.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Give It Time</h3>
+                    <p>Therapy takes time. Be patient with yourself and the process. It's okay to try different therapists.</p>
+                </div>
+            </div>
+            
+            <div class="therapy-types">
+                <h3>Types of Therapy</h3>
+                <div class="therapy-grid">
+                    <div class="therapy-type">
+                        <h4>CBT</h4>
+                        <p>Cognitive Behavioral Therapy - focuses on changing thought patterns</p>
+                    </div>
+                    <div class="therapy-type">
+                        <h4>DBT</h4>
+                        <p>Dialectical Behavior Therapy - skills for emotion regulation</p>
+                    </div>
+                    <div class="therapy-type">
+                        <h4>Talk Therapy</h4>
+                        <p>Traditional psychotherapy exploring thoughts and feelings</p>
+                    </div>
+                    <div class="therapy-type">
+                        <h4>Group Therapy</h4>
+                        <p>Shared experiences and support from peers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Wellness Tips -->
+    <section class="wellness-tips">
+        <div class="container">
+            <h2><i class="fas fa-seedling"></i> Daily Wellness Practices</h2>
+            
+            <div class="tips-carousel">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Morning Routine</h3>
+                    <p>Start your day with 5 minutes of stretching and positive affirmations.</p>
+                    <span class="tip-tag">Easy</span>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Mindful Eating</h3>
+                    <p>Eat without distractions. Notice flavors, textures, and how food makes you feel.</p>
+                    <span class="tip-tag">Nutrition</span>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <h3>Movement Break</h3>
+                    <p>Take a 10-minute walk outside. Notice nature around you.</p>
+                    <span class="tip-tag">Physical</span>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Gratitude Journal</h3>
+                    <p>Write 3 things you're grateful for each night before bed.</p>
+                    <span class="tip-tag">Mental</span>
+                </div>
+            </div>
+            
+            <div class="wellness-cta">
+                <p>Small daily practices can significantly improve mental well-being over time.</p>
+                <button class="cta-btn" id="moreTipsBtn">
+                    <i class="fas fa-plus-circle"></i> Get More Tips
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-heart-circle-check"></i>
+                    <span>SafeSpace</span>
+                </div>
+                <p class="footer-tagline">You are not alone in your journey</p>
+                
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="share.html">Share</a>
+                    <a href="stories.html">Stories</a>
+                    <a href="chat.html">Chat</a>
+                    <a href="#crisis-section">Crisis Help</a>
+                </div>
+                
+                <div class="footer-disclaimer">
+                    <p><i class="fas fa-exclamation-triangle"></i> This platform provides peer support and resources, not professional medical advice. Always consult qualified professionals for medical concerns.</p>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>© 2026 Anonymous Stress Sharing Platform | <strong>Your mental health matters.</strong></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="resources.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

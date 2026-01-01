@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Anonymously | Stress Sharing Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="share.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">
+                    <i class="fa-solid fa-house"></i> Home</a>
+                </li>
+
+                <li>
+                    <a href="index.html#about">
+                        <i class="fa-solid fa-circle-info"></i> About Us
+                    </a>
+                </li>
+
+                <li><a href="chat.html">
+                    <i class="fa-solid fa-comments"></i> Chat</a>
+                </li>
+
+                <li><a href="share.html" class="active">
+                    <i class="fa-solid fa-pen"></i> Share</a>
+                </li>
+
+                <li><a href="stories.html">
+                    <i class="fa-solid fa-newspaper"></i> Stories</a>
+                </li>
+
+                <li><a href="resources.html">
+                    <i class="fa-solid fa-handshake-angle"></i> Resources</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Menu Toggle -->
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Share Hero Section -->
+    <div class="share-hero">
+        <div class="share-hero-content">
+            <h1>Share Your Story Anonymously</h1>
+            <p>Release your thoughts without fear. Your voice matters, and you're not alone.</p>
+            <div class="share-hero-stats">
+                <div class="stat">
+                    <i class="fas fa-user-secret"></i>
+                    <span>Completely Anonymous</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-lock"></i>
+                    <span>No Data Saved</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-heart"></i>
+                    <span>Supportive Community</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Form Section -->
+    <section class="share-section">
+        <div class="container">
+            <div class="share-container">
+                <!-- Left Side: Form -->
+                <div class="share-form-wrapper">
+                    <div class="form-header">
+                        <h2><i class="fas fa-edit"></i> Share Your Thoughts</h2>
+                        <p>Write whatever's on your mind. No judgment, just understanding.</p>
+                    </div>
+
+                    <form id="shareForm" class="share-form">
+                        <!-- Story Text Area -->
+                        <div class="form-group">
+                            <label for="storyText">
+                                <i class="fas fa-comment-dots"></i> Your Story
+                            </label>
+                            <textarea 
+                                id="storyText" 
+                                class="story-textarea" 
+                                placeholder="What's on your mind today? You can share about stress, anxiety, worries, or anything you're going through. This is your safe space."
+                                maxlength="2000"
+                                required></textarea>
+                            <div class="char-counter">
+                                <span id="charCount">0</span>/2000 characters
+                            </div>
+                        </div>
+
+                        <!-- Category Selection -->
+                        <div class="form-group">
+                            <label for="category">
+                                <i class="fas fa-tag"></i> Category (Optional)
+                            </label>
+                            <div class="category-grid">
+                                <div class="category-option">
+                                    <input type="radio" id="academics" name="category" value="academics">
+                                    <label for="academics">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        <span>Academic Stress</span>
+                                    </label>
+                                </div>
+                                <div class="category-option">
+                                    <input type="radio" id="career" name="category" value="career">
+                                    <label for="career">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span>Career & Future</span>
+                                    </label>
+                                </div>
+                                <div class="category-option">
+                                    <input type="radio" id="relationships" name="category" value="relationships">
+                                    <label for="relationships">
+                                        <i class="fas fa-heart"></i>
+                                        <span>Relationships</span>
+                                    </label>
+                                </div>
+                                <div class="category-option">
+                                    <input type="radio" id="family" name="category" value="family">
+                                    <label for="family">
+                                        <i class="fas fa-home"></i>
+                                        <span>Family Issues</span>
+                                    </label>
+                                </div>
+                                <div class="category-option">
+                                    <input type="radio" id="friendship" name="category" value="friendship">
+                                    <label for="friendship">
+                                        <i class="fas fa-users"></i>
+                                        <span>Friendship & Social</span>
+                                    </label>
+                                </div>
+                                <div class="category-option">
+                                    <input type="radio" id="venting" name="category" value="venting">
+                                    <label for="venting">
+                                        <i class="fas fa-wind"></i>
+                                        <span>Just Venting</span>
+                                    </label>
+                                </div>
+                                <div class="category-option">
+                                    <input type="radio" id="other" name="category" value="other" checked>
+                                    <label for="other">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                        <span>Other / General</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mood Selection -->
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-smile"></i> How are you feeling?
+                            </label>
+                            <div class="mood-selector">
+                                <div class="mood-option" data-mood="very-sad">
+                                    <i class="fas fa-sad-tear"></i>
+                                    <span>Very Sad</span>
+                                </div>
+                                <div class="mood-option" data-mood="sad">
+                                    <i class="fas fa-frown"></i>
+                                    <span>Sad</span>
+                                </div>
+                                <div class="mood-option" data-mood="neutral">
+                                    <i class="fas fa-meh"></i>
+                                    <span>Neutral</span>
+                                </div>
+                                <div class="mood-option" data-mood="okay">
+                                    <i class="fas fa-smile"></i>
+                                    <span>Okay</span>
+                                </div>
+                                <div class="mood-option" data-mood="hopeful" data-mood="hopeful">
+                                    <i class="fas fa-sun"></i>
+                                    <span>Hopeful</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selectedMood" value="neutral">
+                        </div>
+
+                        <!-- Privacy Agreement -->
+                        <div class="privacy-agreement">
+                            <input type="checkbox" id="privacyAgree" required>
+                            <label for="privacyAgree">
+                                I understand that this post is <strong>completely anonymous</strong>. 
+                                No personal information is collected or stored. My story will be 
+                                visible to others on the platform for support purposes.
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> Share Anonymously
+                            </button>
+                            <button type="reset" class="reset-btn">
+                                <i class="fas fa-redo"></i> Clear Form
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Privacy Notice -->
+                    <div class="privacy-notice">
+                        <div class="notice-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="notice-content">
+                            <h4>Your Privacy is Protected</h4>
+                            <p>No registration • No login • No tracking • No personal data saved</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Guidelines & Preview -->
+                <div class="share-guidelines">
+                    <div class="guidelines-card">
+                        <h3><i class="fas fa-lightbulb"></i> Writing Tips</h3>
+                        <ul>
+                            <li>Be honest and authentic</li>
+                            <li>Write from the heart</li>
+                            <li>No need for perfect grammar</li>
+                            <li>Focus on how you feel</li>
+                            <li>It's okay to be vulnerable</li>
+                        </ul>
+                    </div>
+
+                    <div class="guidelines-card">
+                        <h3><i class="fas fa-hand-peace"></i> Community Rules</h3>
+                        <ul>
+                            <li>Respect everyone's anonymity</li>
+                            <li>No hate speech or bullying</li>
+                            <li>Be supportive, not judgmental</li>
+                            <li>No personal information</li>
+                            <li>Keep it safe for everyone</li>
+                        </ul>
+                    </div>
+
+                    <div class="guidelines-card">
+                        <h3><i class="fas fa-question-circle"></i> What Happens Next?</h3>
+                        <ul>
+                            <li>Your post will be anonymous</li>
+                            <li>Others can read and support</li>
+                            <li>You can't edit or delete later</li>
+                            <li>Posts are public but anonymous</li>
+                            <li>You remain completely hidden</li>
+                        </ul>
+                    </div>
+
+                    <!-- Preview Card -->
+                    <div class="preview-card">
+                        <h3><i class="fas fa-eye"></i> How Your Post Looks</h3>
+                        <div class="preview-content">
+                            <div class="preview-header">
+                                <span class="preview-anon">Anonymous User</span>
+                                <span class="preview-time">Just now</span>
+                            </div>
+                            <div class="preview-text" id="previewText">
+                                Your story will appear here as you type...
+                            </div>
+                            <div class="preview-footer">
+                                <span class="preview-category" id="previewCategory">General</span>
+                                <div class="preview-reactions">
+                                    <span><i class="fas fa-heart"></i> 0</span>
+                                    <span><i class="fas fa-comment"></i> 0</span>
+                                    <span><i class="fas fa-hands-helping"></i> 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Share Section -->
+    <section class="why-share-section">
+        <div class="container">
+            <h2>Why Sharing Helps</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Emotional Release</h3>
+                    <p>Writing down your thoughts can reduce stress and provide emotional relief.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Support</h3>
+                    <p>Connect with others who understand what you're going through.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>New Perspectives</h3>
+                    <p>Sharing can help you see your situation from different angles.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Better Mental Health</h3>
+                    <p>Expressing emotions is a healthy step towards emotional well-being.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="success-stories">
+        <div class="container">
+            <h2>Others Have Shared Too</h2>
+            <div class="stories-carousel">
+                <div class="story-card">
+                    <div class="story-content">
+                        <p>"Sharing about my exam stress helped me realize I'm not the only one struggling. The support I received was overwhelming."</p>
+                    </div>
+                    <div class="story-meta">
+                        <span class="anon-id">Anonymous #A23</span>
+                        <span class="story-category">Academic Stress</span>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <div class="story-content">
+                        <p>"I was scared to talk about family issues. This platform gave me the courage to express myself without fear of judgment."</p>
+                    </div>
+                    <div class="story-meta">
+                        <span class="anon-id">Anonymous #B47</span>
+                        <span class="story-category">Family Issues</span>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <div class="story-content">
+                        <p>"Just venting about my day made me feel so much lighter. Sometimes you just need to get things off your chest."</p>
+                    </div>
+                    <div class="story-meta">
+                        <span class="anon-id">Anonymous #C89</span>
+                        <span class="story-category">Just Venting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="share-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Share Your Story?</h2>
+                <p>Take the first step towards feeling better. Your voice matters and can help others too.</p>
+                <a href="#shareForm" class="cta-btn">
+                    <i class="fas fa-pen"></i> Start Writing Now
+                </a>
+                <p class="cta-note">
+                    <i class="fas fa-lock"></i> 100% secure • Completely anonymous • No registration
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-card">
+                <div class="emergency-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="emergency-content">
+                    <h3>Need Immediate Help?</h3>
+                    <p>If you're experiencing a crisis or having thoughts of self-harm, please seek professional help immediately.</p>
+                    <div class="emergency-links">
+                        <a href="tel:911" class="emergency-btn">
+                            <i class="fas fa-phone"></i> Emergency: 911
+                        </a>
+                        <a href="resources.html" class="emergency-btn secondary">
+                            <i class="fas fa-hands-helping"></i> Crisis Resources
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Anonymous Stress Sharing Platform | You are not alone</p>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="support.html">Crisis Support</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <script src="share.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

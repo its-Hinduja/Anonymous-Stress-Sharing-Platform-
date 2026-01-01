@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Stories | Stress Sharing Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="stories.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html">
+                    <i class="fa-solid fa-house"></i> Home</a>
+                </li>
+
+                <li>
+                    <a href="index.html#about">
+                        <i class="fa-solid fa-circle-info"></i> About Us
+                    </a>
+                </li>
+
+                <li><a href="chat.html">
+                    <i class="fa-solid fa-comments"></i> Chat</a>
+                </li>
+
+                <li><a href="share.html">
+                    <i class="fa-solid fa-pen"></i> Share</a>
+                </li>
+
+                <li><a href="stories.html" class="active">
+                    <i class="fa-solid fa-newspaper"></i> Stories</a>
+                </li>
+
+                <li><a href="resources.html">
+                    <i class="fa-solid fa-handshake-angle"></i> Resources</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Menu Toggle -->
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Stories Hero Section -->
+    <div class="stories-hero">
+        <div class="stories-hero-content">
+            <h1>Anonymous Stories</h1>
+            <p>Read real stories from people like you. You're not alone in what you're going through.</p>
+            <div class="stories-stats">
+                <div class="stat">
+                    <i class="fas fa-book-open"></i>
+                    <span><span id="totalStories">1527</span> Stories Shared</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-heart"></i>
+                    <span><span id="totalSupports">8924</span> Supports Given</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-users"></i>
+                    <span><span id="activeReaders">42</span> Reading Now</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stories Section -->
+    <section class="stories-section">
+        <div class="container">
+            <!-- Filters -->
+            <div class="stories-filters">
+                <div class="filter-group">
+                    <h3><i class="fas fa-filter"></i> Filter Stories</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">All Stories</button>
+                        <button class="filter-btn" data-filter="academics">
+                            <i class="fas fa-graduation-cap"></i> Academics
+                        </button>
+                        <button class="filter-btn" data-filter="career">
+                            <i class="fas fa-briefcase"></i> Career
+                        </button>
+                        <button class="filter-btn" data-filter="relationships">
+                            <i class="fas fa-heart"></i> Relationships
+                        </button>
+                        <button class="filter-btn" data-filter="family">
+                            <i class="fas fa-home"></i> Family
+                        </button>
+                        <button class="filter-btn" data-filter="venting">
+                            <i class="fas fa-wind"></i> Venting
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sort-group">
+                    <label for="sortSelect"><i class="fas fa-sort"></i> Sort by:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="most-liked">Most Supported</option>
+                        <option value="most-comments">Most Comments</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search stories by keywords...">
+                    <button class="search-btn" id="searchBtn">Search</button>
+                </div>
+                <div class="search-tags">
+                    <span>Popular topics:</span>
+                    <button class="tag-btn" data-tag="exam">Exam stress</button>
+                    <button class="tag-btn" data-tag="lonely">Feeling lonely</button>
+                    <button class="tag-btn" data-tag="future">Future anxiety</button>
+                    <button class="tag-btn" data-tag="friends">Friendship issues</button>
+                    <button class="tag-btn" data-tag="parents">Parent pressure</button>
+                </div>
+            </div>
+
+            <!-- Stories Grid -->
+            <div class="stories-grid" id="storiesGrid">
+                <!-- Stories will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Loading more stories...</p>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No stories found</h3>
+                <p>Try different keywords or filters</p>
+                <button class="clear-filters-btn" id="clearFiltersBtn">
+                    <i class="fas fa-redo"></i> Clear All Filters
+                </button>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-plus-circle"></i> Load More Stories
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Tips Section -->
+    <section class="support-tips">
+        <div class="container">
+            <h2><i class="fas fa-hands-helping"></i> How to Support Others</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Show Empathy</h3>
+                    <p>Use the support button to show you care. Every click helps someone feel heard.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <h3>Leave Comments</h3>
+                    <p>Share encouraging words. Keep comments supportive and anonymous.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-share"></i>
+                    </div>
+                    <h3>Share Hope</h3>
+                    <p>If a story resonates with you, let them know they're not alone.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>Report Concerns</h3>
+                    <p>Help keep this space safe by reporting inappropriate content.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Story -->
+    <section class="featured-story">
+        <div class="container">
+            <div class="featured-header">
+                <h2><i class="fas fa-star"></i> Today's Featured Story</h2>
+                <p>A story that touched many hearts today</p>
+            </div>
+            <div class="featured-content">
+                <div class="featured-story-card">
+                    <div class="story-header">
+                        <div class="story-meta">
+                            <span class="story-category featured">Featured</span>
+                            <span class="story-time">Today</span>
+                        </div>
+                        <div class="story-actions">
+                            <button class="action-btn share-btn" title="Share this story">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="story-body">
+                        <div class="story-emoji">😔</div>
+                        <p class="story-text">
+                            "I've been feeling completely overwhelmed with final exams and job applications. 
+                            Every day feels like I'm failing at something. Reading stories here made me realize 
+                            I'm not the only one struggling. Thank you all for being so honest and vulnerable."
+                        </p>
+                    </div>
+                    <div class="story-footer">
+                        <div class="story-reactions">
+                            <button class="reaction-btn like-btn" data-likes="247">
+                                <i class="fas fa-heart"></i>
+                                <span>247</span>
+                            </button>
+                            <button class="reaction-btn comment-btn" data-comments="89">
+                                <i class="fas fa-comment"></i>
+                                <span>89</span>
+                            </button>
+                            <button class="reaction-btn support-btn" data-supports="156">
+                                <i class="fas fa-hands-helping"></i>
+                                <span>156</span>
+                            </button>
+                        </div>
+                        <div class="story-author">
+                            <span class="anon-id">Anonymous #F42</span>
+                            <span class="story-topic">Academic & Career Stress</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share CTA -->
+    <section class="stories-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Your Story Matters Too</h2>
+                <p>Sharing your experience can help others feel less alone. Your anonymity is protected.</p>
+                <a href="share.html" class="cta-btn">
+                    <i class="fas fa-pen"></i> Share Your Story
+                </a>
+                <p class="cta-note">
+                    <i class="fas fa-user-secret"></i> 100% anonymous • No registration • Safe space
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Anonymous Stress Sharing Platform | You are not alone</p>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="support.html">Crisis Support</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+    <!-- Comment Modal -->
+    <div class="comment-modal" id="commentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-comments"></i> Comments</h3>
+                <button class="close-modal" id="closeCommentModal">&times;</button>
+            </div>
+            <div class="modal-body" id="commentList">
+                <!-- Comments will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <div class="comment-input">
+                    <textarea placeholder="Write a supportive comment... (Keep it anonymous and kind)" maxlength="300"></textarea>
+                    <button class="submit-comment-btn">
+                        <i class="fas fa-paper-plane"></i> Post Comment
+                    </button>
+                </div>
+                <p class="comment-note">
+                    <i class="fas fa-info-circle"></i> Your comment will be anonymous. Be supportive and respectful.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-share"></i> Share This Story</h3>
+                <button class="close-modal" id="closeShareModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Share this story to spread hope and support:</p>
+                <div class="share-options">
+                    <button class="share-option-btn">
+                        <i class="fas fa-link"></i> Copy Link
+                    </button>
+                    <button class="share-option-btn">
+                        <i class="fas fa-quote-left"></i> Copy Quote
+                    </button>
+                    <button class="share-option-btn">
+                        <i class="fas fa-envelope"></i> Email
+                    </button>
+                </div>
+                <div class="share-message">
+                    <p><strong>Remember:</strong> Always respect the anonymous nature of these stories.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="stories.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
