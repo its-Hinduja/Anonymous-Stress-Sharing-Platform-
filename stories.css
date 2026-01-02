@@ -951,6 +951,9 @@ body {
     .featured-header h2 {
         font-size: 2rem;
     }
+    .search-box i {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {

@@ -746,3 +746,90 @@ const menuToggle = document.getElementById("menuToggle");
             });
         });
 
+ // Simple Mobile Modal Fix
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all modal elements
+    const modals = {
+        breathing: document.getElementById('breathingModal'),
+        grounding: document.getElementById('groundingModal'),
+        hotlines: document.getElementById('hotlinesModal'),
+        selfcare: document.getElementById('selfcareModal')
+    };
+    
+    // Get all trigger buttons
+    const triggers = {
+        breathing: document.getElementById('breathingCard'),
+        grounding: document.getElementById('groundingCard'),
+        hotlines: document.getElementById('showHotlinesBtn'),
+        selfcare: document.getElementById('selfCareBtn')
+    };
+    
+    // Add click events to open modals
+    Object.keys(triggers).forEach(key => {
+        if (triggers[key]) {
+            triggers[key].addEventListener('click', function(e) {
+                e.preventDefault();
+                openModal(modals[key]);
+            });
+        }
+    });
+    
+    // Close modal buttons
+    document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const modal = this.closest('.exercise-modal, .hotlines-modal, .selfcare-modal');
+            closeModal(modal);
+        });
+    });
+    
+    // Close modal when clicking outside
+    Object.values(modals).forEach(modal => {
+        if (modal) {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal(this);
+                }
+            });
+        }
+    });
+    
+    // Open modal function
+    function openModal(modal) {
+        if (!modal) return;
+        
+        modal.style.display = 'flex';
+        document.body.classList.add('modal-open');
+        document.body.style.overflow = 'hidden';
+        
+        // For mobile devices
+        if (window.innerWidth <= 768) {
+            modal.style.alignItems = 'flex-start';
+            modal.style.paddingTop = '20px';
+            modal.scrollTop = 0;
+        }
+    }
+    
+    // Close modal function
+    function closeModal(modal) {
+        if (!modal) return;
+        
+        modal.style.display = 'none';
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = 'auto';
+        
+        // Reset breathing exercise if closing breathing modal
+        if (modal.id === 'breathingModal') {
+            resetBreathingExercise();
+        }
+    }
+    
+    // Close with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const openModal = document.querySelector('.exercise-modal[style*="display: flex"], .hotlines-modal[style*="display: flex"], .selfcare-modal[style*="display: flex"]');
+            if (openModal) {
+                closeModal(openModal);
+            }
+        }
+    });
+});

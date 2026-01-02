@@ -844,6 +844,7 @@ body {
     .emergency-links {
         justify-content: center;
     }
+   
 }
 
 @media (max-width: 480px) {
@@ -878,6 +879,54 @@ body {
         flex-direction: column;
         gap: 10px;
     }
+
+    .modal.show {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    background: rgba(0, 0, 0, 0.92) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 99999 !important;
+  }
+
+  .modal-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    height: auto !important;
+  }
+
+  .modal-content {
+    width: 100% !important;
+    max-height: 90dvh !important;
+    overflow-y: auto !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+  }
+
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+    padding: 12px;
+  }
+
+  .modal-body {
+    padding: 15px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 320px) {
@@ -982,3 +1031,5 @@ body {
         padding: 20px;
     }
 }
+
+
