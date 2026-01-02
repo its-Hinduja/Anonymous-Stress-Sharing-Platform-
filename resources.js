@@ -716,3 +716,33 @@ document.addEventListener('DOMContentLoaded', function() {
     // Generate initial self-care idea
     generateSelfCareIdea();
 });
+
+/* =============================== */
+/* MOBILE NAV TOGGLE FIX */
+/* =============================== */
+
+const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.querySelector(".nav-links");
+        const menuIcon = document.getElementById("menuIcon");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("mobile-active");
+
+            if (navLinks.classList.contains("mobile-active")) {
+                menuIcon.classList.remove("fa-bars");
+                menuIcon.classList.add("fa-times"); // ❌ close icon
+            } else {
+                menuIcon.classList.remove("fa-times");
+                menuIcon.classList.add("fa-bars"); // ☰ menu icon
+            }
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("mobile-active");
+                menuIcon.classList.remove("fa-times");
+                menuIcon.classList.add("fa-bars");
+            });
+        });
+

@@ -1,8 +1,16 @@
 /* Stories Page Specific Styles */
+body {
+  background: linear-gradient(
+    180deg,
+    #f0f9ff 0%,
+    #e0f2fe 50%,
+    #ffffff 100%
+  );
+}
 
 /* Stories Hero Section */
 .stories-hero {
-    background: linear-gradient(135deg, rgba(6, 208, 239, 0.1) 0%, rgba(30, 60, 114, 0.2) 100%);
+    
     padding: 80px 20px 60px;
     text-align: center;
     margin-top: 60px;
@@ -16,7 +24,7 @@
 .stories-hero h1 {
     font-family: "Tagesschrift", system-ui;
     font-size: 3.2rem;
-    color: #06d0efcf;
+    color: #1e3c72;
     margin-bottom: 1rem;
     font-weight: 500;
 }
@@ -336,7 +344,7 @@
 }
 
 .story-text:before {
-    content: '"';
+    
     font-size: 3rem;
     color: rgba(30, 60, 114, 0.1);
     position: absolute;
@@ -521,7 +529,7 @@
 .support-tips h2 {
     text-align: center;
     font-family: "Tagesschrift", system-ui;
-    color: #06d0efcf;
+    color: #1e3c72;
     font-size: 2.5rem;
     margin-bottom: 40px;
     font-weight: 500;
@@ -594,7 +602,7 @@
 
 .featured-header h2 {
     font-family: "Tagesschrift", system-ui;
-    color: #06d0efcf;
+    color: #1e3c72;
     font-size: 2.5rem;
     margin-bottom: 10px;
     font-weight: 500;
@@ -977,4 +985,127 @@
     .comment-input {
         flex-direction: column;
     }
+    
+  /* Filters container */
+  .stories-filters {
+    padding: 15px;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  /* Each filter block full width */
+  .filter-group,
+  .sort-group {
+    width: 100%;
+  }
+
+  /* Filter buttons wrap nicely */
+  .filter-options {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+
+  .search-box {
+    gap: 10px;
+  }
+
+  /* Input smaller */
+  #searchInput {
+    padding: 10px 12px;
+    padding-left: 38px; /* keep space for icon */
+    font-size: 0.9rem;
+    height: 44px;
+  }
+
+  /* Search icon resize */
+  .search-box i {
+    font-size: 0.9rem;
+    left: 12px;
+  }
+
+  /* Search button smaller */
+  .search-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+    height: 44px;
+  }
+
+  /* Match Sort dropdown height */
+  .sort-select {
+    height: 44px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+  .search-box i {
+  display: none;
+}
+ .search-tags {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* ✅ 2 per row */
+    gap: 10px;
+    justify-content: unset;
+  }
+
+  .search-tags span {
+    grid-column: 1 / -1; /* "Popular topics:" full width */
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .tag-btn {
+    width: 100%;
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer p {
+    font-size: 0.9rem;
+  }
+ }
+
+ @media (max-width: 360px) {
+
+  .story-reactions {
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .reaction-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+
+  .reaction-btn i {
+    font-size: 0.9rem;
+  }
+
+    .filter-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .filter-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Keep heading aligned */
+  .filter-group h3 {
+    justify-content: flex-start;
+  }
 }

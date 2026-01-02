@@ -1,8 +1,16 @@
 /* Share Page Specific Styles */
+body {
+  background: linear-gradient(
+    180deg,
+    #f0f9ff 0%,
+    #e0f2fe 50%,
+    #ffffff 100%
+  );
+}
 
 /* Share Hero Section */
 .share-hero {
-    background: linear-gradient(135deg, rgba(6, 208, 239, 0.1) 0%, rgba(30, 60, 114, 0.2) 100%);
+    
     padding: 80px 20px 60px;
     text-align: center;
     margin-top: 60px;
@@ -16,7 +24,7 @@
 .share-hero h1 {
     font-family: "Tagesschrift", system-ui;
     font-size: 3.2rem;
-    color: #06d0efcf;
+    color: #1e3c72;
     margin-bottom: 1rem;
     font-weight: 500;
 }
@@ -508,7 +516,7 @@
 .why-share-section h2 {
     text-align: center;
     font-family: "Tagesschrift", system-ui;
-    color: #06d0efcf;
+    color:#1e3c72 ;
     font-size: 2.5rem;
     margin-bottom: 40px;
     font-weight: 500;
@@ -571,7 +579,7 @@
 .success-stories h2 {
     text-align: center;
     font-family: "Tagesschrift", system-ui;
-    color: #06d0efcf;
+    color: #1e3c72;
     font-size: 2.5rem;
     margin-bottom: 40px;
     font-weight: 500;
@@ -606,7 +614,7 @@
 }
 
 .story-content p:before {
-    content: '"';
+    
     font-size: 3rem;
     color: rgba(30, 60, 114, 0.1);
     position: absolute;
@@ -839,6 +847,7 @@
 }
 
 @media (max-width: 480px) {
+    
     .share-hero {
         padding: 60px 15px 40px;
     }
@@ -861,5 +870,115 @@
     
     .category-grid {
         grid-template-columns: 1fr 1fr;
+    }
+    .form-header h2{
+        font-size: 1.4rem;
+    }
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    .share-hero {
+        padding: 50px 10px 30px;
+    }
+
+    .share-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .share-hero p {
+        font-size: 1rem;
+    }
+
+    .share-hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .share-section {
+        padding: 15px 10px;
+    }
+
+    .share-form-wrapper {
+        padding: 15px;
+    }
+
+    .form-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .form-header p {
+        font-size: 1rem;
+    }
+
+    .story-textarea {
+        min-height: 150px;
+        padding: 15px;
+        font-size: 0.9rem;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .category-option label {
+        padding: 15px 10px;
+    }
+
+    .mood-selector {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .mood-option {
+        padding: 10px;
+        min-width: 80px;
+    }
+
+    .submit-btn, .reset-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    .cta-content h2 {
+        font-size: 2rem;
+    }
+
+    .cta-content p {
+        font-size: 1rem;
+    }
+
+    .cta-btn {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .emergency-card {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .emergency-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .emergency-content p {
+        font-size: 0.9rem;
+    }
+
+    .benefit-card {
+        padding: 20px;
+    }
+
+    .story-card {
+        padding: 20px;
+    }
+
+    .preview-card {
+        padding: 20px;
     }
 }

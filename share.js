@@ -126,23 +126,35 @@ document.addEventListener('DOMContentLoaded', function() {
         // For now, show success message
         showSuccessMessage(story, categoryLabel, moodLabel);
         
-        // Reset form
-        this.reset();
+        // DON'T reset the form here - let the success modal handle it
+        // We'll create a function to reset the form when modal is closed
+        const resetFormAfterSubmit = function() {
+            // Reset form
+            shareForm.reset();
+            
+            // Reset preview
+            previewText.textContent = 'Your story will appear here as you type...';
+            previewCategory.textContent = 'General';
+            charCount.textContent = '0';
+            charCount.style.color = '#1e3c72';
+            
+            // Reset mood
+            moodOptions.forEach(m => m.classList.remove('active'));
+            document.querySelector('.mood-option[data-mood="neutral"]').classList.add('active');
+            selectedMood.value = 'neutral';
+            previewText.style.borderLeft = 'none';
+            
+            // Reset category
+            document.getElementById('other').checked = true;
+        };
         
-        // Reset preview
-        previewText.textContent = 'Your story will appear here as you type...';
-        previewCategory.textContent = 'General';
-        charCount.textContent = '0';
-        charCount.style.color = '#1e3c72';
+        // Store reset function in modal data attribute
+        const modalData = {
+            resetForm: resetFormAfterSubmit
+        };
         
-        // Reset mood
-        moodOptions.forEach(m => m.classList.remove('active'));
-        document.querySelector('.mood-option[data-mood="neutral"]').classList.add('active');
-        selectedMood.value = 'neutral';
-        previewText.style.borderLeft = 'none';
-        
-        // Reset category
-        document.getElementById('other').checked = true;
+        // We'll pass this to the modal
+        window.modalData = modalData;
     });
     
     // Show success message
@@ -150,6 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Create modal
         const modal = document.createElement('div');
         modal.className = 'success-modal';
+        modal.setAttribute('data-modal', 'true');
         modal.innerHTML = `
             <div class="modal-content">
                 <div class="modal-icon">
@@ -181,6 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Add styles
         const style = document.createElement('style');
+        style.setAttribute('data-modal-style', 'true');
         style.textContent = `
             .success-modal {
                 position: fixed;
@@ -298,26 +312,81 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Add event listeners
         document.getElementById('viewStories').addEventListener('click', function() {
+            // Reset form before navigating
+            if (window.modalData && window.modalData.resetForm) {
+                window.modalData.resetForm();
+            }
+            // Remove modal
+            document.body.removeChild(modal);
+            if (document.querySelector('style[data-modal-style]')) {
+                document.head.removeChild(document.querySelector('style[data-modal-style]'));
+            }
+            // Navigate to stories page
             window.location.href = 'stories.html';
         });
         
         document.getElementById('closeModal').addEventListener('click', function() {
+            // Reset form when closing modal
+            if (window.modalData && window.modalData.resetForm) {
+                window.modalData.resetForm();
+            }
+            // Clear modal data
+            window.modalData = null;
+            // Remove modal
             document.body.removeChild(modal);
-            document.head.removeChild(style);
+            if (document.querySelector('style[data-modal-style]')) {
+                document.head.removeChild(document.querySelector('style[data-modal-style]'));
+            }
         });
         
         // Close on background click
         modal.addEventListener('click', function(e) {
             if (e.target === modal) {
+                // Reset form when closing modal
+                if (window.modalData && window.modalData.resetForm) {
+                    window.modalData.resetForm();
+                }
+                // Clear modal data
+                window.modalData = null;
+                // Remove modal
                 document.body.removeChild(modal);
-                document.head.removeChild(style);
+                if (document.querySelector('style[data-modal-style]')) {
+                    document.head.removeChild(document.querySelector('style[data-modal-style]'));
+                }
+            }
+        });
+        
+        // Also handle escape key
+        document.addEventListener('keydown', function handleEscape(e) {
+            if (e.key === 'Escape' && document.querySelector('.success-modal')) {
+                // Reset form when closing modal
+                if (window.modalData && window.modalData.resetForm) {
+                    window.modalData.resetForm();
+                }
+                // Clear modal data
+                window.modalData = null;
+                // Remove modal
+                const modal = document.querySelector('.success-modal');
+                if (modal) {
+                    document.body.removeChild(modal);
+                }
+                if (document.querySelector('style[data-modal-style]')) {
+                    document.head.removeChild(document.querySelector('style[data-modal-style]'));
+                }
+                // Remove this event listener
+                document.removeEventListener('keydown', handleEscape);
             }
         });
     }
     
     // Reset button
-    document.querySelector('.reset-btn').addEventListener('click', function() {
+    document.querySelector('.reset-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
         if (confirm('Are you sure you want to clear the form?')) {
+            // Reset form
+            shareForm.reset();
+            
             // Reset preview
             previewText.textContent = 'Your story will appear here as you type...';
             previewCategory.textContent = 'General';
@@ -329,9 +398,45 @@ document.addEventListener('DOMContentLoaded', function() {
             document.querySelector('.mood-option[data-mood="neutral"]').classList.add('active');
             selectedMood.value = 'neutral';
             previewText.style.borderLeft = 'none';
+            
+            // Reset category
+            document.getElementById('other').checked = true;
         }
     });
     
     // Initialize
     updateMoodPreview('neutral');
+});
+
+/* =============================== */
+/* MOBILE NAV TOGGLE FIX */
+/* =============================== */
+
+document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.querySelector(".nav-links");
+    const menuIcon = document.getElementById("menuIcon");
+
+    if (menuToggle && navLinks && menuIcon) {
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("mobile-active");
+
+            if (navLinks.classList.contains("mobile-active")) {
+                menuIcon.classList.remove("fa-bars");
+                menuIcon.classList.add("fa-times"); // ❌ close icon
+            } else {
+                menuIcon.classList.remove("fa-times");
+                menuIcon.classList.add("fa-bars"); // ☰ menu icon
+            }
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("mobile-active");
+                menuIcon.classList.remove("fa-times");
+                menuIcon.classList.add("fa-bars");
+            });
+        });
+    }
 });

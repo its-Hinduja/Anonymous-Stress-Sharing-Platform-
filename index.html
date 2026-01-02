@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anonymous Stress Sharing Platform</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,93 +14,269 @@
     <link href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">
+                    <i class="fa-solid fa-house"></i> Home</a>
+                </li>
+                <li>
+                    <a href="#about">
+                        <i class="fa-solid fa-circle-info"></i> About Us
+                    </a>
+                </li>
+                <li><a href="chat.html">
+                    <i class="fa-solid fa-comments"></i> Chat</a>
+                </li>
+                <li><a href="share.html">
+                    <i class="fa-solid fa-pen"></i> Share</a>
+                </li>
+                <li><a href="stories.html">
+                    <i class="fa-solid fa-newspaper"></i> Stories</a>
+                </li>
+                <li><a href="rs.html">
+                    <i class="fa-solid fa-handshake-angle"></i> Resources</a>
+                </li>
+            </ul>
+        </nav>
+        
+       <div class="menu-toggle" id="menuToggle">
+    <i class="fas fa-bars" id="menuIcon"></i>
+</div>
 
-   <!-- Header -->
-        <div class="text">
+
+        
+    </header>
+
+    <!-- Hero Section -->
+    <div class="text">
         <div class="text-content">
             <h1>A silent space for loud emotions</h1>
             <p>Because even the strongest hearts need to be heard</p>
-        </div>
-        </div>
-         <header class="header">
-        <nav class="nav-menu">
-       <ul class="nav-links">
-        <li><a href="index.html" class="active">
-            <i class="fa-solid fa-house"></i> Home</a>
-        </li>
-
-        <li>
-    <a href="#about">
-        <i class="fa-solid fa-circle-info"></i> About Us
-    </a>
-</li>
-
-
-        <li><a href="chat.html">
-            <i class="fa-solid fa-comments"></i> Chat</a>
-        </li>
-
-        <li><a href="share.html">
-            <i class="fa-solid fa-pen"></i> Share</a>
-        </li>
-
-        <li><a href="stories.html">
-            <i class="fa-solid fa-newspaper"></i> Stories</a>
-        </li>
-
-        <li><a href="rs.html">
-            <i class="fa-solid fa-handshake-angle"></i> Resources</a>
-        </li>
-     </ul>
-   </nav>
-
-        
-        <!-- Mobile Menu Toggle -->
-        <div class="menu-toggle" id="menuToggle">
-            <i class="fas fa-bars"></i>
-        </div>
-    </header>
-
-    <section class="about"  id="about">
-    <div class="about-grid">
-        <!-- Text on the left -->
-        <div class="about-text">
-            <h2>Why This Platform?</h2>
-            <p>
-                Many boys struggle with academic pressure, career confusion,
-                family expectations, and emotional stress. In today's fast-paced world,
-                it is easy to feel overwhelmed and isolated. Constant comparisons,
-                social pressures, and the fear of failure often make it difficult to open up
-                even to close friends or family.
-            </p>
-            <p>
-                This platform provides a safe and anonymous space where you can express your
-                thoughts, worries, and feelings without judgment. Sharing your emotions can
-                lighten the mental load and help you gain perspective. You can connect with
-                peers who might be experiencing similar challenges, which fosters understanding
-                and support.
-            </p>
-            <p>
-                Whether it's stress from exams, uncertainty about the future, relationship
-                concerns, or personal struggles, this platform encourages you to speak freely
-                and take the first step toward emotional well-being. Remember, you are not
-                alone in what you feel, and seeking support is a sign of strength, not weakness.
-            </p>
-        </div>
-
-        <!-- Image on the right -->
-        <div class="about-image">
-            <img src="man image 3.avif" alt="Man Image">
+            <a href="share.html" class="cta-button">Share Your Story <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
-</section>
 
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <!-- Text on the left -->
+            <div class="about-text">
+                <h2>Why This Platform?</h2>
+                <p>
+                    Many boys struggle with academic pressure, career confusion,
+                    family expectations, and emotional stress. In today's fast-paced world,
+                    it is easy to feel overwhelmed and isolated. Constant comparisons,
+                    social pressures, and the fear of failure often make it difficult to open up
+                    even to close friends or family.
+                </p>
+                <p>
+                    This platform provides a safe and anonymous space where you can express your
+                    thoughts, worries, and feelings without judgment. Sharing your emotions can
+                    lighten the mental load and help you gain perspective. You can connect with
+                    peers who might be experiencing similar challenges, which fosters understanding
+                    and support.
+                </p>
+                <p>
+                    Whether it's stress from exams, uncertainty about the future, relationship
+                    concerns, or personal struggles, this platform encourages you to speak freely
+                    and take the first step toward emotional well-being. Remember, you are not
+                    alone in what you feel, and seeking support is a sign of strength, not weakness.
+                </p>
+            </div>
 
+            <!-- Image on the right -->
+            <div class="about-image">
+                <img src="image/man image 3.avif" alt="Man Image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header">
+            <h2>Voices from Our Community</h2>
+            <p>Real stories from people who found support here</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"This platform gave me the courage to speak about my anxiety. Knowing I'm not alone made all the difference."</p>
+                </div>
+                <div class="testimonial-author">
+                    <p class="author-name">Anonymous User, 22</p>
+                    <p class="author-role">Engineering Student</p>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"The anonymous sharing helped me process my father's expectations. I found others with similar family pressures."</p>
+                </div>
+                <div class="testimonial-author">
+                    <p class="author-name">Anonymous User, 19</p>
+                    <p class="author-role">College Freshman</p>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="testimonial-text">"I never talked about my depression until I found this space. The resources section literally saved my life."</p>
+                </div>
+                <div class="testimonial-author">
+                    <p class="author-name">Anonymous User, 25</p>
+                    <p class="author-role">Working Professional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Three simple steps to find support</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <h3>Share Anonymously</h3>
+                <p>Express your thoughts without revealing your identity. Your privacy is our top priority.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Connect with Peers</h3>
+                <p>Find others who understand what you're going through. You're not alone in your struggles.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3>Get Support</h3>
+                <p>Access resources, professional advice, and community support to help you cope.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="section-header">
+            <h2>Our Impact</h2>
+            <p>Making a difference in mental health support</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>5000+</h3>
+                <p>Stories Shared</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Report Feeling Less Alone</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Available Support</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Anonymous & Secure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Share Your Story?</h2>
+            <p>Join thousands who have found support and understanding in our community.</p>
+            <div class="cta-buttons">
+                <a href="share.html" class="cta-primary">Share Now <i class="fas fa-pen"></i></a>
+                <a href="stories.html" class="cta-secondary">Read Stories <i class="fas fa-book-open"></i></a>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <p>© 2026 Anonymous Stress Sharing Platform | You are not alone</p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Anonymous Stress Sharing Platform</h3>
+                <p>A safe space for emotional expression and support.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="chat.html">Chat</a></li>
+                    <li><a href="share.html">Share</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="rs.html">Mental Health Resources</a></li>
+                    <li><a href="#">Crisis Hotlines</a></li>
+                    <li><a href="#">Self-Help Guides</a></li>
+                    <li><a href="#">Professional Help</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> support@stressshare.org</p>
+                <p><i class="fas fa-phone"></i> Crisis Line: 1-800-273-8255</p>
+                <p><i class="fas fa-shield-alt"></i> 100% Anonymous & Secure</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>©2026 Anonymous Stress Sharing Platform<br>You are not alone</p>
+            <p>This platform provides peer support, not professional medical advice</p>
+        </div>
     </footer>
 
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.querySelector(".nav-links");
+        const menuIcon = document.getElementById("menuIcon");
+
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("mobile-active");
+
+            if (navLinks.classList.contains("mobile-active")) {
+                menuIcon.classList.remove("fa-bars");
+                menuIcon.classList.add("fa-times"); // ❌ close icon
+            } else {
+                menuIcon.classList.remove("fa-times");
+                menuIcon.classList.add("fa-bars"); // ☰ menu icon
+            }
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("mobile-active");
+                menuIcon.classList.remove("fa-times");
+                menuIcon.classList.add("fa-bars");
+            });
+        });
+
+    </script>
+  
 </body>
 </html>
